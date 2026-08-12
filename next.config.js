@@ -3,6 +3,7 @@ const nextConfig = {
   allowedDevOrigins: [
     "*.ngrok-free.app",
     "*.ngrok.io",
+    "https://websocket-ui-sigma.vercel.app"
   ],
   async rewrites() {
     return [
