@@ -41,8 +41,6 @@ export default function ChatRoom() {
   const clientRef = useRef<Client | null>(null);
   const bottomRef = useRef<HTMLDivElement | null>(null);
 
-  // Establish the WebSocket/STOMP connection once, on mount.
-  // This is slide 6.3's "useEffect on mount, disconnect on unmount" pattern.
   useEffect(() => {
     const client = createStompClient(setStatus);
     client.onConnect = () => {
@@ -99,7 +97,7 @@ export default function ChatRoom() {
   const handleFilePicked = useCallback(
     async (e: React.ChangeEvent<HTMLInputElement>) => {
       const file = e.target.files?.[0];
-      e.target.value = ""; // allow picking the same file again later
+      e.target.value = "";
       if (!file || !clientRef.current) return;
 
       setUploading(true);
@@ -134,8 +132,8 @@ export default function ChatRoom() {
 
   if (!joined) {
     return (
-      <div className="flex min-h-[70vh] items-center justify-center">
-        <div className="w-full max-w-sm rounded-2xl border border-setec-light bg-white p-8 shadow-sm">
+      <div className="flex min-h-[70vh] items-center justify-center px-4">
+        <div className="w-full max-w-sm rounded-2xl border border-setec-light bg-white p-6 sm:p-8 shadow-sm">
           <h2 className="mb-1 text-xl font-bold text-neutral-900">
             Join the room
           </h2>
@@ -163,12 +161,12 @@ export default function ChatRoom() {
   }
 
   return (
-    <div className="mx-auto flex h-[75vh] max-w-2xl flex-col overflow-hidden rounded-2xl border border-setec-light bg-white shadow-sm">
+    <div className="mx-auto flex h-[80vh] sm:h-[75vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-setec-light bg-white shadow-sm">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-setec-light bg-setec-light px-5 py-3">
-        <div className="flex items-center gap-2">
+      <div className="flex items-center justify-between border-b border-setec-light bg-setec-light px-3 sm:px-5 py-3">
+        <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
           <span
-            className={`h-2.5 w-2.5 rounded-full ${
+            className={`h-2.5 w-2.5 flex-shrink-0 rounded-full ${
               status === "connected"
                 ? "bg-green-500"
                 : status === "connecting"
@@ -176,22 +174,22 @@ export default function ChatRoom() {
                 : "bg-red-500"
             }`}
           />
-          <span className="text-sm font-medium text-neutral-700">
+          <span className="truncate text-xs sm:text-sm font-medium text-neutral-700">
             {status === "connected"
               ? "Live"
               : status === "connecting"
               ? "Connecting..."
-              : "Disconnected — retrying"}
+              : "Disconnected"}
           </span>
         </div>
-        <div className="flex items-center gap-3">
-          <span className="text-sm text-neutral-500">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <span className="hidden sm:inline text-sm text-neutral-500 truncate max-w-[150px]">
             Signed in as <span className="font-semibold text-setec-dark">{username}</span>
           </span>
           <button
             onClick={() => setShowInvite(true)}
             title="Invite via QR code"
-            className="flex items-center gap-1.5 rounded-full border border-setec bg-white px-3 py-1.5 text-xs font-semibold text-setec-dark transition hover:bg-setec-light"
+            className="flex items-center gap-1.5 rounded-full border border-setec bg-white px-2.5 sm:px-3 py-1 sm:py-1.5 text-xs font-semibold text-setec-dark transition hover:bg-setec-light"
           >
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
               <rect x="3" y="3" width="7" height="7" rx="1" />
@@ -199,7 +197,7 @@ export default function ChatRoom() {
               <rect x="3" y="14" width="7" height="7" rx="1" />
               <path d="M14 14h3v3h-3zM19 14h2v2h-2zM14 19h2v2h-2zM19 19h2v2h-2z" />
             </svg>
-            Invite
+            <span className="hidden sm:inline">Invite</span>
           </button>
         </div>
       </div>
@@ -207,7 +205,7 @@ export default function ChatRoom() {
       {showInvite && <InviteModal onClose={() => setShowInvite(false)} />}
 
       {/* Message list */}
-      <div className="flex-1 space-y-3 overflow-y-auto px-5 py-4">
+      <div className="flex-1 space-y-3 overflow-y-auto px-3 sm:px-5 py-4">
         {messages.map((m, i) => {
           if (m.type === "JOIN" || m.type === "LEAVE") {
             return (
@@ -231,7 +229,7 @@ export default function ChatRoom() {
               </div>
 
               {isSticker ? (
-                <div className="max-w-[70%]">
+                <div className="max-w-[85%] sm:max-w-[70%]">
                   {!isOwn && (
                     <div className="mb-0.5 text-xs font-semibold text-setec-dark">{m.sender}</div>
                   )}
@@ -239,7 +237,7 @@ export default function ChatRoom() {
                 </div>
               ) : (
                 <div
-                  className={`max-w-[70%] rounded-2xl px-4 py-2 text-sm ${
+                  className={`max-w-[85%] sm:max-w-[70%] rounded-2xl px-3.5 sm:px-4 py-2 text-sm ${
                     isOwn ? "bg-setec text-white" : "bg-neutral-100 text-neutral-800"
                   }`}
                 >
@@ -256,7 +254,7 @@ export default function ChatRoom() {
       </div>
 
       {/* Composer */}
-      <div className="relative border-t border-setec-light px-4 py-3">
+      <div className="relative border-t border-setec-light px-2 sm:px-4 py-2 sm:py-3">
         {showEmoji && (
           <EmojiPicker
             onSelect={(e) => setDraft((d) => d + e)}
@@ -267,7 +265,7 @@ export default function ChatRoom() {
           <StickerTray onSelect={handleSendSticker} onClose={() => setShowStickers(false)} />
         )}
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1 sm:gap-1.5">
           <input
             ref={fileInputRef}
             type="file"
@@ -278,10 +276,10 @@ export default function ChatRoom() {
 
           <button
             type="button"
-            title="Attach a file, image, or video"
+            title="Attach a file"
             onClick={() => fileInputRef.current?.click()}
             disabled={uploading}
-            className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full text-neutral-500 transition hover:bg-setec-light hover:text-setec-dark disabled:opacity-40"
+            className="flex h-8 w-8 sm:h-9 sm:w-9 flex-shrink-0 items-center justify-center rounded-full text-neutral-500 transition hover:bg-setec-light hover:text-setec-dark disabled:opacity-40"
           >
             {uploading ? (
               <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none">
@@ -299,7 +297,7 @@ export default function ChatRoom() {
             type="button"
             title="Stickers"
             onClick={() => { setShowStickers((v) => !v); setShowEmoji(false); }}
-            className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full text-lg transition hover:bg-setec-light"
+            className="flex h-8 w-8 sm:h-9 sm:w-9 flex-shrink-0 items-center justify-center rounded-full text-base sm:text-lg transition hover:bg-setec-light"
           >
             🎉
           </button>
@@ -308,24 +306,28 @@ export default function ChatRoom() {
             type="button"
             title="Emoji"
             onClick={() => { setShowEmoji((v) => !v); setShowStickers(false); }}
-            className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full text-lg transition hover:bg-setec-light"
+            className="flex h-8 w-8 sm:h-9 sm:w-9 flex-shrink-0 items-center justify-center rounded-full text-base sm:text-lg transition hover:bg-setec-light"
           >
             😊
           </button>
 
           <input
-            className="flex-1 rounded-full border border-neutral-200 px-4 py-2 text-sm outline-none focus:border-setec focus:ring-2 focus:ring-setec-light"
+            className="min-w-0 flex-1 rounded-full border border-neutral-200 px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm outline-none focus:border-setec focus:ring-2 focus:ring-setec-light"
             placeholder="Type a message..."
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleSend()}
           />
+
           <button
             onClick={handleSend}
             disabled={!draft.trim() || status !== "connected"}
-            className="rounded-full bg-setec px-5 py-2 text-sm font-semibold text-white transition hover:bg-setec-dark disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex h-8 sm:h-auto min-w-[36px] sm:min-w-0 flex-shrink-0 items-center justify-center rounded-full bg-setec px-2.5 sm:px-5 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold text-white transition hover:bg-setec-dark disabled:cursor-not-allowed disabled:opacity-40"
           >
-            Send
+            <span className="hidden sm:inline">Send</span>
+            <svg viewBox="0 0 24 24" className="h-4 w-4 sm:hidden" fill="currentColor">
+              <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+            </svg>
           </button>
         </div>
       </div>
