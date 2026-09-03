@@ -27,39 +27,39 @@ export default function InviteModal({ onClose }: { onClose: () => void }) {
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xs rounded-2xl bg-white p-6 text-center shadow-xl"
+        className="w-full max-w-lg rounded-2xl bg-white p-10 text-center shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <h3 className="mb-1 text-lg font-bold text-neutral-900">
+        <h3 className="mb-2 text-2xl font-bold text-neutral-900">
           Scan to join
         </h3>
-        <p className="mb-4 text-sm text-neutral-500">
+        <p className="mb-6 text-base text-neutral-500">
           Anyone who scans this joins the same room instantly.
         </p>
 
-        <div className="mx-auto mb-4 flex h-56 w-56 items-center justify-center rounded-xl border border-setec-light bg-setec-light/40">
+        <div className="mx-auto mb-6 flex h-96 w-96 items-center justify-center rounded-xl border border-setec-light bg-setec-light/40">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={`${API_URL}/api/invite/qr?size=320`}
+            src={`${API_URL}/api/invite/qr?size=640`}
             alt="QR code to join the chat"
-            className="h-52 w-52 rounded-lg bg-white p-2"
+            className="h-88 w-88 rounded-lg bg-white p-3"
           />
         </div>
 
-        <div className="mb-4 truncate rounded-lg bg-neutral-100 px-3 py-2 text-xs text-neutral-600">
+        <div className="mb-6 truncate rounded-lg bg-neutral-100 px-4 py-3 text-sm text-neutral-600">
           {link || "Loading link..."}
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex gap-3">
           <button
             onClick={handleCopy}
-            className="flex-1 rounded-lg bg-setec px-4 py-2 text-sm font-semibold text-white transition hover:bg-setec-dark"
+            className="flex-1 rounded-lg bg-setec px-4 py-3 text-base font-semibold text-white transition hover:bg-setec-dark"
           >
             {copied ? "Copied!" : "Copy link"}
           </button>
           <button
             onClick={onClose}
-            className="flex-1 rounded-lg border border-neutral-200 px-4 py-2 text-sm font-semibold text-neutral-600 transition hover:bg-neutral-50"
+            className="flex-1 rounded-lg border border-neutral-200 px-4 py-3 text-base font-semibold text-neutral-600 transition hover:bg-neutral-50"
           >
             Close
           </button>
